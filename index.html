@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#111210"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="顺手"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://app.hyperliquid.xyz; connect-src 'self' https://api.hyperliquid.xyz wss://api.hyperliquid.xyz; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><title>顺手</title><style>html{background:#111210;color:#f3f1ea;font:16px/1.6 -apple-system,"HarmonyOS Sans SC","PingFang SC",sans-serif}#gate{padding:34vh 28px 0;max-width:420px;margin:auto}#gate p{color:#a3a298}</style></head>
+<body><div id="gate"><b>正在打开</b><p></p></div>
+<script type="module">
+const g=document.getElementById('gate'),no=(t,p)=>{g.innerHTML='<b></b><p></p>';g.firstChild.textContent=t;g.lastChild.textContent=p};
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const k=/(?:^#|&)k=([\w-]{43})(?:&|$)/.exec(location.hash)?.[1];
+if(!k)no('需要完整的邀请链接','请让发给你的人重新发一次，并完整点开那条链接。');
+else if(!globalThis.crypto?.subtle||!globalThis.DecompressionStream)no('浏览器版本太旧','请换成手机自带浏览器或最新版 Chrome 打开。');
+else{let d;try{const r=await fetch('app.bin?v=12641dce24');if(!r.ok)throw 0;const a=new Uint8Array(await r.arrayBuffer());let p;try{const y=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);p=await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},y,a.slice(12))}catch{no('链接不对或已经失效','请让发给你的人重新发一次。')}
+if(p)d=JSON.parse(await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}catch{no('没加载出来','检查一下网络，再刷新试试。')}
+if(d){const s=document.createElement('style');s.textContent=d.css;document.head.append(s);globalThis.__ICONS=d.icons;document.body.innerHTML='<main id="app"><div class="hero" style="padding-top:30dvh"><p class="live"><i></i>正在连接行情</p></div></main><nav id="nav" aria-label="主导航" hidden></nav><div id="mask" hidden><section id="sheet" role="dialog" aria-modal="true"></section></div><div id="toast" role="status" hidden></div>';await import(URL.createObjectURL(new Blob([d.js],{type:'text/javascript'})))}}
+</script></body></html>
